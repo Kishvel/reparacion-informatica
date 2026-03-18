@@ -1,0 +1,247 @@
+/* =========================================================
+   1. BASE GLOBAL
+   Reglas generales que afectan a todo el documento
+   ========================================================= */
+/* Base mínima para que todo se lea bien */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   2. LAYOUT GENERAL
+   Estructura principal y contenedores globales
+   ========================================================= */
+/* Contenedor de lectura */
+main, body > footer {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+/* Apilado vertical de las secciones dentro de main (layout global) */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Header a ancho completo, contenido centrado */
+header {
+  background: #3c4246;
+  color: white;
+}
+
+header .container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+}
+
+header p {
+  margin: 0;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav li {
+  position: relative;
+}
+
+nav a {
+  display: inline-block;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+nav a:focus-visible {
+  outline: 3px solid #ffbf47;
+  outline-offset: 3px;
+}
+
+/* Submenú (ul dentro de ul) */
+nav ul ul {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 220px;
+  background: #3c4246;
+  border: 1px solid #5b6368;
+  border-radius: 10px;
+  padding: 0.5rem;
+  margin-top: 0.35rem;
+  z-index: 10;
+}
+
+nav ul ul li {
+  width: 100%;
+}
+
+nav ul ul a {
+  width: 100%;
+  text-align: left;
+}
+
+nav li:hover > ul,
+nav li:focus-within > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* =========================================================
+   3. SECCIÓN SERVICIOS (LAYOUT FLEX)
+   Distribución y comportamiento de las tarjetas
+   ========================================================= */
+/* Layout de la sección Servicios */
+#servicios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+#servicios > h2 {
+  width: 100%;
+  margin-top: 0;
+}
+
+/* Cada servicio como “tarjeta” flexible */
+#servicios article {
+  flex: 1 1 280px; /* grow, shrink, basis */
+}
+/* =========================================================
+   4. COMPONENTE TARJETA
+   Estilo visual reutilizable para “cajas” (cards)
+   ========================================================= */
+.card {
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  padding: 1rem;
+  background-color: #f5f5f5;
+}
+section.card {
+  width: 100%;
+}
+/* =========================================================
+   5. ESTILO DE IMÁGENES EN TARJETAS
+   Ajustes visuales y control de proporciones
+   ========================================================= */
+#servicios img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+/* =========================================================
+   6. COMPONENTE BOTÓN (READ MORE)
+   Estilo base e interacciones del botón
+   ========================================================= */
+.read-more {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  text-decoration: none;
+  background: #0077cc;
+  color: white;
+  font-weight: 700;
+}
+
+.read-more:hover {
+  background: #005fa3;
+}
+
+.read-more:focus-visible {
+  outline: 3px solid #ffbf47;
+  outline-offset: 3px;
+}
+/* =========================================================
+   7. COMPONENTE FORMULARIO
+   Distribución interna del formulario de contacto
+   ========================================================= */
+form {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 500px;
+}
+
+
+/* Modo oscuro */
+.modo-oscuro {
+  background-color: #111;
+  color: white;
+}
+
+.modo-oscuro .card {
+  background-color: #1f1f1f;
+  border-color: #444;
+  color: white;
+}
+
+.modo-oscuro a {
+  color: #8ecbff;
+}
+
+.modo-oscuro .read-more {
+  background: #0a84d0;
+  color: white;
+}
+
+.modo-oscuro .read-more:hover {
+  background: #0667a3;
+}
+
+.modo-oscuro input,
+.modo-oscuro textarea,
+.modo-oscuro select,
+.modo-oscuro button {
+  background-color: #1f1f1f;
+  color: white;
+  border: 1px solid #555;
+}
+
+.modo-oscuro ::placeholder {
+  color: #cfcfcf;
+}
+
+/* Botones de control con mismo tamaño y forma */
+#btn-cambiar-fondo,
+#btn-reset-contador {
+  display: inline-block;
+  min-width: 170px;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font: inherit;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+#btn-cambiar-fondo {
+  margin-right: 0.75rem;
+}
